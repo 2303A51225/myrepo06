@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MUKESH Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#fff; --muted:#667085; --accent:#0b5ed7; --accent-2:#0747a6; --success:#16a34a; --danger:#dc2626; --glass: rgba(255,255,255,0.85);
+  }
+  html,body{height:100%;}
+  *{box-sizing:border-box}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:linear-gradient(180deg,#f7fbff,#f4f7fb);color:#0f1724}
+  .center{display:grid;place-items:center}
+
+  /* LOGIN */
+  .login-screen{min-height:100vh;padding:28px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0061a8,#003f7f);}
+  .login-card{width:360px;background:var(--card);border-radius:14px;padding:22px;box-shadow:0 12px 40px rgba(2,6,23,0.15);}
+  .brand-row{display:flex;align-items:center;gap:12px}
+  .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:grid;place-items:center;color:white;font-weight:800}
+  .login-card h2{margin:10px 0 6px}
+  .muted{color:var(--muted);font-size:13px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6eef9;margin-top:10px}
+  .btn{width:100%;padding:12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer;margin-top:12px}
+
+  /* APP LAYOUT */
+  .app{max-width:1200px;margin:22px auto;padding:18px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  h1{margin:0;font-size:20px}
+  .top-actions{display:flex;gap:10px;align-items:center}
+  .search{padding:8px 12px;border-radius:10px;border:1px solid #e6eef9;background:white}
+  .ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--muted);padding:8px 12px;border-radius:10px}
+
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:18px;margin-top:18px}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}}
+  .sidebar{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(12,20,40,0.06)}
+  .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#e9f2ff,#dbeeff);display:grid;place-items:center;font-weight:700;color:var(--accent-2)}
+  .nav{margin-top:18px}
+  .nav a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:#0f1724;text-decoration:none;margin-bottom:6px}
+  .nav a.active{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white}
+
+  .main{display:flex;flex-direction:column;gap:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:700px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 20px rgba(12,20,40,0.06);}
+
+  /* animated balance */
+  .balance-spot{display:flex;align-items:center;justify-content:space-between}
+  .account-title{color:var(--muted);font-size:13px}
+  .big-amount{font-size:22px;font-weight:800}
+  .spark{width:60px;height:30px;border-radius:6px;background:linear-gradient(90deg,#e6f2ff,#fff);display:grid;place-items:center;font-weight:700;color:var(--accent-2)}
+
+  /* flippable card */
+  .card-3d{perspective:1000px}
+  .card-inner{width:100%;height:180px;border-radius:12px;position:relative;transform-style:preserve-3d;transition:transform .7s}
+  .card-inner.is-flipped{transform:rotateY(180deg)}
+  .card-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;padding:16px}
+  .card-front{background:linear-gradient(135deg,#091f34,#063b66);color:white}
+  .card-back{background:linear-gradient(135deg,#ffffff,#f1f7ff);color:#062b4a;transform:rotateY(180deg)}
+  .card-chip{width:36px;height:24px;border-radius:4px;background:linear-gradient(90deg,#ffd27a,#ffb86b)}
+
+  /* offers carousel */
+  .offers{display:flex;gap:12px;overflow:hidden}
+  .offer{min-width:260px;border-radius:12px;padding:12px;background:linear-gradient(135deg,#fff,#f1f7ff);box-shadow:0 6px 20px rgba(12,20,40,0.04)}
+
+  /* payments */
+  .processing{display:inline-block;padding:8px 10px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin:0 3px;background:#bbb;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}} 
+
+  /* transactions table */
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:10px;border-bottom:1px solid #eef3fb;text-align:left}
+  th{color:var(--muted);font-weight:700}
+
+  /* footer */
+  footer{margin-top:16px;color:var(--muted);text-align:center}
+
+  /* dark mode */
+  .dark{background:linear-gradient(180deg,#071427,#081a2a);color:#dfefff}
+  .dark .card{background:linear-gradient(180deg,#0b1622,#071221);box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+  .dark .sidebar{background:linear-gradient(180deg,#071423,#091727)}
+  .dark input{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#dfefff}
+  .dark .search{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06)}
+
+  /* responsive mobile nav */
+  .mobile-nav{display:none}
+  @media (max-width:700px){.sidebar{display:none}.mobile-nav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;justify-content:space-around;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 10px 40px rgba(12,20,40,0.08)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN (open login) -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand-row">
+      <div class="logo">YB</div>
+      <div>
+        <h2>Welcome to MUKESH Bank</h2>
+        <div class="muted">Secure & beautiful banking </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <label class="muted">Username</label>
+      <input id="loginUser" placeholder="Enter username" />
+      <label class="muted">Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password" />
+      <button class="btn" onclick="doLogin()">Login</button>
+      <div style="margin-top:10px;text-align:center;color:var(--muted);font-size:13px">High Security login — all credentials are EndToEnd Encrypted </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP (hidden until login) -->
+<div id="app" class="app" style="display:none">
+  <header>
+    <div class="brand">
+      <div class="logo">YB</div>
+      <div>
+        <h1>YASH Bank</h1>
+        <div class="muted">WELCOME TO YASH BANK • SAFE BANKING AT YASH BANK ONLY</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <input class="search" placeholder="Search transactions, payees or services" />
+      <button class="ghost" id="themeToggle">Toggle Dark</button>
+      <button class="ghost" id="helpBtn">Help</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" id="avatar">YK</div>
+        <div>
+          <div style="font-weight:700" id="userFull">Yashwanth K</div>
+          <div class="muted" id="userTier">Personal • Gold</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="active" data-nav="dashboard">Dashboard</a>
+        <a href="#" data-nav="accounts">Accounts</a>
+        <a href="#" data-nav="payments">Payments</a>
+        <a href="#" data-nav="cards">Cards</a>
+        <a href="#" data-nav="transactions">Transactions</a>
+        <a href="#" data-nav="invest">Investments</a>
+        <a href="#" data-nav="profile">Profile</a>
+      </nav>
+
+      <div style="margin-top:14px">
+        <div class="muted">Quick balances</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <div style="flex:1;background:linear-gradient(90deg,#f8fbff,#ffffff);padding:10px;border-radius:10px">₹<strong id="quick1">72,540</strong><div class="small">Savings</div></div>
+          <div style="flex:1;background:linear-gradient(90deg,#fff8f1,#fff);padding:10px;border-radius:10px">₹<strong id="quick2">6,200</strong><div class="small">Wallet</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section id="dashboard">
+        <div class="cards">
+          <div class="card">
+            <div class="balance-spot">
+              <div>
+                <div class="account-title">Savings Account • ****1234</div>
+                <div class="big-amount" id="animatedBalance">₹ 0.00</div>
+                <div class="muted">Last login: <span id="lastLogin">just now</span></div>
+              </div>
+              <div>
+                <div class="spark">LIVE</div>
+                <div style="height:8px"></div>
+                <button class="btn" onclick="openTransfer()">Transfer</button>
+              </div>
+            </div>
+
+            <div style="margin-top:14px" class="actions">
+              <div class="quick">
+                <button class="ghost" onclick="openPayee()">Payee</button>
+                <button class="ghost" onclick="openBill()">Bills</button>
+                <button class="ghost" onclick="openOffers()">Offers</button>
+                <button class="ghost" onclick="openSupport()">Support</button>
+              </div>
+            </div>
+
+            <div class="transactions" style="margin-top:14px">
+              <h4 style="margin:8px 0">Recent transactions</h4>
+              <div class="tx"><div><div style="font-weight:700">Amazon</div><div class="meta">Online • Sep 3, 2025</div></div><div class="amt">-₹2,499</div></div>
+              <div class="tx"><div><div style="font-weight:700">Salary</div><div class="meta">Credited • Sep 1, 2025</div></div><div class="amt" style="color:var(--success)">+₹55,000</div></div>
+              <div class="tx"><div><div style="font-weight:700">Electricity</div><div class="meta">Bill • Aug 29, 2025</div></div><div class="amt">-₹3,400</div></div>
+            </div>
+          </div>
+
+          <div class="card card-3d">
+            <div class="card-inner" id="cardInner">
+              <div class="card-face card-front">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div style="font-weight:700">YASH Platinum</div>
+                  <div class="card-chip"></div>
+                </div>
+                <div style="margin-top:28px;font-size:20px;letter-spacing:2px">**** **** **** 9876</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px"><div>VALID<br><small class="muted">12/28</small></div><div style="text-align:right">CARD HOLDER<br><strong>YASH K</strong></div></div>
+              </div>
+
+              <div class="card-face card-back">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="background:#fff;padding:8px;border-radius:6px">CVV: <strong>*</strong></div>
+                  <div class="muted">2303A51195</div>
+                  <button class="btn" style="width:140px;margin-top:10px" onclick="alert('Pay card (demo)')">Pay Due</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px"><button class="ghost" onclick="toggleCard()">Flip</button><button class="ghost" onclick="openCardPay()">Pay Now</button></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">Shortcuts & Insights</h3>
+            <div style="margin-top:8px;color:var(--muted)">Spending insights and quick actions</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+              <button class="ghost" onclick="openFixedDeposit()">Open FD</button>
+              <button class="ghost" onclick="openMutualFund()">Invest</button>
+              <button class="ghost" onclick="openBranches()">Nearest Branch</button>
+              <button class="ghost" onclick="openSupport()">Support</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="margin:0">Payments & Transfers</h3>
+              <div class="muted">Fast • UPI • NEFT</div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <select id="payMode"><option value="upi">UPI</option><option value="neft">NEFT</option><option value="rtgs">RTGS</option></select>
+              <input id="payTo" placeholder="UPI ID / Account" />
+              <input id="payAmt" placeholder="Amount" />
+              <button class="btn" onclick="startTransfer()">Send</button>
+            </div>
+
+            <div id="transferStatus" style="margin-top:12px"></div>
+
+            <div style="margin-top:12px;color:var(--muted)">Recent payees</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="ghost" onclick="quickPay('friend@upi')">friend@upi</button>
+              <button class="ghost" onclick="quickPay('rental@upi')">rental@upi</button>
+              <button class="ghost" onclick="quickPay('shop@upi')">shop@upi</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0">Offers & Rewards</h3>
+            <div style="margin-top:10px;overflow:hidden">
+              <div class="offers" id="offers">
+                <div class="offer"><strong>5% Cashback</strong><div class="muted">On fuel purchases</div></div>
+                <div class="offer"><strong>0% EMI</strong><div class="muted">On electronics</div></div>
+                <div class="offer"><strong>Travel Discount</strong><div class="muted">Up to 15% off flights</div></div>
+                <div class="offer"><strong>Grocery Cash</strong><div class="muted">Extra points on groceries</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS -->
+      <section id="accounts" style="display:none">
+        <div class="cards">
+          <div class="card">
+            <h3>All Accounts</h3>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:#fff">
+                <div><div class="acct-meta">Savings • ****1234</div><div style="font-weight:800">₹ 72,540.75</div></div>
+                <div><button class="ghost" onclick="showStatement()">Statement</button></div>
+              </div>
+              <div style="height:12px"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:#fff">
+                <div><div class="acct-meta">Salary • ****5678</div><div style="font-weight:800">₹ 0.00</div></div>
+                <div><button class="ghost">Activate</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Fixed Deposits</h3>
+            <div style="margin-top:12px">No active FDs. <button class="ghost" onclick="openFixedDeposit()">Open FD</button></div>
+          </div>
+
+          <div class="card">
+            <h3>Loans</h3>
+            <div style="margin-top:12px">Home loan: ₹ 8,50,000 • EMI ₹ 12,345</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS (separate page) -->
+      <section id="payments" style="display:none">
+        <div class="card"><h3>Payments</h3>
+          <div style="margin-top:12px">
+            <div style="display:flex;gap:8px">
+              <input placeholder="Search bills/merchant" />
+              <button class="btn">Pay Bill</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARDS -->
+      <section id="cards" style="display:none">
+        <div class="cards">
+          <div class="card">
+            <h3>Debit Card</h3>
+            <div style="margin-top:12px">Active • Daily limit ₹ 50,000</div>
+            <div style="margin-top:12px" class="actions"><button class="btn">Block Card</button><button class="ghost">View PIN</button></div>
+          </div>
+
+          <div class="card">
+            <h3>Credit Cards</h3>
+            <div style="margin-top:12px">Platinum Classic • Limit ₹ 1,50,000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS WITH FILTERS -->
+      <section id="transactions" style="display:none">
+        <div class="card">
+          <h3>Transaction History</h3>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="date" id="fromDate" />
+            <input type="date" id="toDate" />
+            <select id="typeFilter"><option value="all">All</option><option value="debit">Debit</option><option value="credit">Credit</option></select>
+            <input id="minAmt" placeholder="Min amount" type="number" />
+            <input id="maxAmt" placeholder="Max amount" type="number" />
+            <button class="btn" onclick="applyTxFilters()">Apply</button>
+            <button class="ghost" onclick="resetTxFilters()">Reset</button>
+          </div>
+
+          <table id="txTable">
+            <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INVEST -->
+      <section id="invest" style="display:none">
+        <div class="card"><h3>Investments</h3>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px" class="card">Mutual Funds: Portfolio +5.6%</div>
+            <div style="flex:1;min-width:220px" class="card">Fixed Deposits: ₹2,00,000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile" style="display:none">
+        <div class="card"><h3>Profile</h3>
+          <div style="margin-top:12px">
+            <label>Full name</label>
+            <input id="profileName" value="Yashwanth K" />
+            <div style="height:8px"></div>
+            <label>Mobile</label>
+            <input id="profileMobile" value="+91 98xxxxxxx" />
+            <div style="height:8px"></div>
+            <label>Email</label>
+            <input id="profileEmail" value="yash@example.com" />
+            <div style="margin-top:12px" class="actions"><button class="btn" onclick="saveProfile()">Save</button><button class="ghost" onclick="resetProfile()">Reset</button></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>THIS IS THE BANK FOR THE DECADES</footer>
+    </main>
+  </div>
+
+  <div class="mobile-nav">
+    <button onclick="navTo('dashboard')">Home</button>
+    <button onclick="navTo('payments')">Pay</button>
+    <button onclick="navTo('accounts')">Accts</button>
+    <button onclick="navTo('profile')">Profile</button>
+  </div>
+</div>
+
+<script>
+  function doLogin() {
+    const user = document.getElementById("loginUser").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+
+    // Example: hardcoded username & password
+    if (user === "admin" && pass === "1234") {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("app").style.display = "block";
+
+      // show logged-in user’s name
+      document.getElementById("userFull").innerText = user;
+      document.getElementById("avatar").innerText = user[0].toUpperCase();
+    } else {
+      alert("Invalid username or password!");
+    }
+  }
+</script>
